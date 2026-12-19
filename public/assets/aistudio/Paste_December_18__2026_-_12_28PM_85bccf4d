@@ -1,0 +1,976 @@
+# PROJECT: RELIEFLINK – Emergency Relief Coordination and Resource Management System
+
+Act as a senior full-stack software architect and developer. Build a complete, functional, full-stack web application named **ReliefLink**.
+
+This is an academic final-year project. The application must have a professional user interface, a properly structured backend, a MySQL database, and working communication between the frontend and backend through REST APIs.
+
+IMPORTANT: Generate the actual source code for both frontend and backend. Do not create only a UI prototype or a frontend simulation.
+
+==================================================
+1. PROJECT OVERVIEW
+==================================================
+
+ReliefLink is an Emergency Relief Coordination and Resource Management System designed to connect NGOs, partner organizations, community members, field coordinators, a main coordinator, and volunteers.
+
+The objective is to improve emergency response by allowing community members to report their requirements, enabling area-wise field coordinators to verify emergencies, and allowing a central Main Coordinator to prioritize emergencies across different areas and allocate available resources accordingly.
+
+The application follows a two-level coordination system:
+
+- Field Coordinators handle community requests in their assigned geographical areas.
+- One Main Coordinator supervises multiple Field Coordinators and manages centralized emergency prioritization and resource allocation.
+
+Organizations publish available resources, and volunteers deliver allocated resources to affected areas.
+
+==================================================
+2. MANDATORY TECHNOLOGY STACK
+==================================================
+
+FRONTEND:
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- React Router for navigation
+- Axios for REST API communication
+- Responsive design
+
+BACKEND:
+- Java
+- Spring Boot
+- Spring Boot MVC
+- Spring Web
+- Spring Data JPA
+- Hibernate
+- Spring Security
+- RESTful APIs
+- Maven
+
+DATABASE:
+- MySQL
+- MySQL Workbench
+
+COMMUNICATION:
+- React frontend must communicate with Spring Boot backend through REST APIs.
+- Use JSON for request and response data.
+- Spring Boot must communicate with MySQL using Spring Data JPA and Hibernate.
+- Configure CORS to allow the React frontend to access the backend.
+
+IMPORTANT:
+Do not use Node.js, Express.js, Firebase, MongoDB, Supabase or any alternative backend.
+The backend MUST be Java Spring Boot.
+The frontend MUST be React.js.
+
+The final project must be exportable and importable into Spring Tool Suite (STS).
+
+Use Java 17 or 21 and a compatible Spring Boot 3.x version.
+
+==================================================
+3. USER ROLES
+==================================================
+
+There are six roles in the application:
+
+1. ADMIN
+2. ORGANIZATION
+3. MAIN COORDINATOR
+4. FIELD COORDINATOR
+5. VOLUNTEER
+6. COMMUNITY USER
+
+Use a common Users table for authentication and login.
+
+Each role should have a separate dashboard and role-based access permissions.
+
+REGISTRATION AND AUTHENTICATION:
+
+- Common login page.
+- Registration for Organizations.
+- Registration for Community Users.
+- Registration for Volunteers.
+- Field Coordinator and Main Coordinator accounts are created or managed by authorized administrators.
+- Email verification for applicable registrations.
+- Organization registration requires Admin approval in addition to email verification.
+- Field Coordinators do not require Admin approval; email verification is sufficient.
+- Use BCrypt for password hashing.
+- Implement Spring Security and JWT-based authentication.
+- Protect APIs according to user roles.
+
+==================================================
+4. ADMIN DASHBOARD
+==================================================
+
+The Admin is responsible for verifying registered organizations.
+
+Features:
+
+- Admin login.
+- View all registered organizations.
+- View organization details.
+- Review official registration details.
+- Verify organizations using external official registration information, such as NIT or other relevant government/institutional registration details.
+- Approve or reject organizations.
+- View organization verification status.
+- View all registered users.
+- View system overview and statistics.
+
+Only approved organizations can publish resource offers.
+
+Do not create an unrelated Admin verification workflow for Field Coordinators.
+
+==================================================
+5. ORGANIZATION DASHBOARD
+==================================================
+
+Organizations are NGOs and partner organizations that provide resources.
+
+Features:
+
+- Organization registration and login.
+- Email verification.
+- Admin approval status.
+- Organization profile management.
+- Publish Resource Offers.
+- Update resource quantities.
+- Update available quantities.
+- View all published resources.
+- View resource allocation history.
+- View how much stock has been allocated.
+- View remaining available stock.
+- View expired and unavailable resources.
+
+Each Resource Offer must include:
+
+- Offer ID
+- Organization ID
+- Resource type
+- Total quantity
+- Available quantity
+- Expiry date
+- Status
+
+Resource status can include:
+AVAILABLE, PARTIALLY_ALLOCATED, FULLY_ALLOCATED and EXPIRED.
+
+==================================================
+6. COMMUNITY USER DASHBOARD
+==================================================
+
+Community Users are people living in areas affected by emergencies.
+
+They can directly submit their emergency requirements.
+
+Features:
+
+- Community User registration and login.
+- Email verification.
+- User profile management.
+- Association with the Field Coordinator assigned to their area.
+- Submit emergency requirements.
+- Submit multiple requests.
+- View submitted requests.
+- Track request status.
+- View rejection reasons.
+- Receive status updates.
+
+Each Community Request should include:
+
+- Request ID
+- User ID
+- Assigned Field Coordinator ID
+- Resource type
+- Required quantity
+- Location
+- Urgency
+- Description
+- Submission date
+- Status
+- Rejection reason
+
+Request statuses:
+PENDING, UNDER_REVIEW, VERIFIED, REJECTED.
+
+Community Users must not approve their own requests.
+
+==================================================
+7. FIELD COORDINATOR DASHBOARD
+==================================================
+
+This is an area-based coordination dashboard.
+
+Each Field Coordinator is responsible for one assigned geographical area and handles multiple Community Users.
+
+Multiple Field Coordinators work under one Main Coordinator.
+
+Features:
+
+- Field Coordinator login.
+- View assigned geographical area.
+- View all Community Users assigned to that area.
+- View incoming Community Requests.
+- Review submitted requests.
+- Verify the reported emergency.
+- Check the urgency and actual situation.
+- Contact Community Users for additional information.
+- Approve or reject requests at the field verification stage.
+- Identify similar or duplicate requests.
+- Consolidate similar requirements.
+- Escalate verified requirements to the Main Coordinator.
+- Track the status of escalated requirements.
+- View the Main Coordinator's allocation decisions.
+- Monitor delivery progress in the assigned area.
+
+The Field Coordinator must have direct access to view available Resource Offers for information and coordination purposes.
+
+However, final centralized resource allocation must be controlled by the Main Coordinator.
+
+==================================================
+8. MAIN COORDINATOR DASHBOARD
+==================================================
+
+THIS IS THE MOST IMPORTANT MODULE OF THE APPLICATION.
+
+The Main Coordinator supervises multiple Field Coordinators and manages emergency prioritization across different geographical areas.
+
+Features:
+
+A. FIELD COORDINATOR MANAGEMENT
+
+- View all Field Coordinators.
+- View their assigned areas.
+- Monitor incoming reports from each area.
+- View verified and escalated requirements.
+- Monitor each area's emergency situation.
+
+B. CENTRALIZED EMERGENCY ASSESSMENT
+
+- Receive verified requirements from different Field Coordinators.
+- View emergencies across all geographical areas.
+- Compare emergency severity.
+- Compare the number of affected people when available.
+- Compare required resource quantities.
+- Identify critical emergencies.
+- Prioritize emergencies.
+- Approve or reject escalated requirements.
+- Provide remarks or allocation decisions.
+
+C. RESOURCE AVAILABILITY
+
+The Main Coordinator must have a direct view of all Resource Offers published by approved organizations.
+
+Display:
+
+- Organization name.
+- Resource type.
+- Total quantity.
+- Available quantity.
+- Expiry date.
+- Resource status.
+
+The Main Coordinator must be able to filter resources by type, organization and availability.
+
+D. AID NEED MANAGEMENT
+
+After reviewing and approving verified requirements, the Main Coordinator creates or approves official Aid Needs.
+
+Aid Need includes:
+
+- Need ID.
+- Main Coordinator ID.
+- Need description.
+- Location.
+- Urgency.
+- Total quantity required.
+- Approval status.
+- Approval date.
+
+E. RESOURCE ALLOCATION
+
+The Main Coordinator decides how available resources should be distributed among affected areas.
+
+Features:
+
+- Select an approved Aid Need.
+- View available Resource Offers.
+- Select the organization supplying the resource.
+- Enter the allocated quantity.
+- Specify the allocated region.
+- Confirm allocation.
+- View allocation history.
+- Track remaining available stock.
+
+The allocation must never exceed the available quantity.
+
+The Main Coordinator makes the final allocation decision.
+
+==================================================
+9. EMERGENCY PRIORITIZATION LOGIC
+==================================================
+
+Implement a simple rule-based emergency prioritization mechanism.
+
+Consider:
+
+- Reported urgency.
+- Number of affected people, if provided.
+- Severity of the emergency.
+- Quantity of resources required.
+- Resource availability.
+
+Priority levels:
+
+CRITICAL
+HIGH
+MEDIUM
+LOW
+
+CRITICAL emergencies must be highlighted prominently.
+
+Suggested rules:
+
+- CRITICAL: Immediate attention and escalation.
+- HIGH: High-priority assessment.
+- MEDIUM: Normal priority assessment.
+- LOW: Routine assessment.
+
+The system should assist the Main Coordinator by displaying priority levels and sorted requirements.
+
+IMPORTANT:
+Do not make the automated system the final authority for determining whether an emergency is genuine. Field Coordinators verify the local situation, and the Main Coordinator makes the final approval and allocation decisions.
+
+==================================================
+10. DUPLICATE REQUEST DETECTION
+==================================================
+
+Implement duplicate request detection in the Spring Boot Service Layer.
+
+Compare:
+- User or affected household details.
+- Location or geographical area.
+- Resource type.
+- Similar descriptions.
+- Requests submitted within a configurable time period.
+
+When a potentially duplicate request is identified:
+
+- Display a duplicate warning.
+- Show the potentially matching request.
+- Allow the Field Coordinator to review it.
+- Do not automatically delete or reject the request.
+
+Multiple genuine requests from different users in the same area must be allowed and can later be consolidated into one Aid Need.
+
+==================================================
+11. AID NEED MANAGEMENT
+==================================================
+
+Aid Need is the official approved requirement for a particular emergency or affected area.
+
+Workflow:
+
+1. Community Users submit requests.
+2. Field Coordinator reviews and verifies them.
+3. Field Coordinator escalates verified requirements.
+4. Main Coordinator compares emergencies across different areas.
+5. Main Coordinator approves the requirement.
+6. The system creates an Aid Need.
+7. Multiple related Community Requests can be linked to one Aid Need.
+8. Main Coordinator allocates resources to that Aid Need.
+
+==================================================
+12. RESOURCE ALLOCATION MODULE
+==================================================
+
+Create a proper allocation management module.
+
+The Allocation table must connect:
+
+- Aid Need.
+- Resource Offer.
+- Main Coordinator.
+
+Every allocation should record:
+
+- Allocation ID.
+- Need ID.
+- Offer ID.
+- Main Coordinator ID.
+- Allocated quantity.
+- Allocated region.
+- Allocation date.
+- Status.
+
+IMPORTANT BUSINESS RULE:
+
+Use database transactions to ensure that two simultaneous allocations cannot consume the same available stock.
+
+Before confirming allocation:
+- Check whether the Aid Need is approved.
+- Check available resource quantity.
+- Check resource expiry.
+- Check allocated quantity.
+- Update available stock atomically.
+- Record the allocation.
+
+==================================================
+13. VOLUNTEER DASHBOARD
+==================================================
+
+Volunteers are responsible for delivering allocated resources.
+
+Features:
+
+- Volunteer registration and login.
+- Volunteer profile.
+- Skills and contact information.
+- View assigned Dispatch Tasks.
+- View delivery location.
+- View allocated resource details.
+- Accept assigned tasks.
+- Update delivery status.
+- View completed tasks.
+- View task history.
+
+Dispatch Task statuses:
+
+ASSIGNED
+ACCEPTED
+PICKED_UP
+IN_TRANSIT
+DELIVERED
+FAILED
+
+Volunteers should be able to update task status through their dashboard.
+
+==================================================
+14. DELIVERY ACKNOWLEDGEMENT
+==================================================
+
+Once delivery is completed:
+
+- Volunteer marks the task as DELIVERED.
+- Volunteer submits delivery acknowledgement.
+- Store acknowledgement ID.
+- Store task ID.
+- Store timestamp.
+- Store remarks.
+
+The Field Coordinator and Main Coordinator should be able to monitor delivery completion.
+
+==================================================
+15. DATABASE DESIGN – MYSQL
+==================================================
+
+Use MySQL as the database.
+
+Database name:
+
+relieflink_db
+
+Create the following 12 tables based on our finalized ER diagram:
+
+1. Users
+2. Admin
+3. Main_Coordinator
+4. Field_Coordinator
+5. Organization
+6. Resource_Offer
+7. Community_Request
+8. Aid_Need
+9. Allocation
+10. Volunteer
+11. Dispatch_Task
+12. Delivery_Acknowledgement
+
+IMPORTANT DATABASE RELATIONSHIPS:
+
+- One Organization publishes multiple Resource Offers.
+- One Admin verifies multiple Organizations.
+- One Main Coordinator supervises multiple Field Coordinators.
+- One Field Coordinator handles multiple Community Users.
+- One Community User submits multiple Community Requests.
+- One Field Coordinator reviews multiple Community Requests.
+- One Main Coordinator approves multiple Aid Needs.
+- Multiple Community Requests can be associated with one Aid Need.
+- One Main Coordinator can view multiple Resource Offers.
+- One Aid Need can receive multiple Allocations.
+- One Resource Offer can supply multiple Allocations.
+- One Main Coordinator authorizes multiple Allocations.
+- One Allocation can generate multiple Dispatch Tasks.
+- One Volunteer can handle multiple Dispatch Tasks.
+- Each Dispatch Task can have one Delivery Acknowledgement.
+
+Use foreign keys and primary keys appropriately.
+
+The Users table is the common authentication table. Role-specific tables reference Users using user_id.
+
+The Users table should also support assigned_coordinator_id for area-wise Community User assignment.
+
+Do not introduce unrelated entities or features that are outside the finalized ER diagram.
+
+Generate SQL scripts compatible with MySQL Workbench.
+
+==================================================
+16. BACKEND PROJECT STRUCTURE – SPRING BOOT
+==================================================
+
+Generate a complete Spring Boot Maven project.
+
+Suggested structure:
+
+relieflink-backend/
+|
+|-- pom.xml
+|
+|-- src/main/java/com/relieflink/
+|   |
+|   |-- ReliefLinkApplication.java
+|   |
+|   |-- config/
+|   |   |-- SecurityConfig.java
+|   |   |-- CorsConfig.java
+|   |
+|   |-- controller/
+|   |   |-- AuthController.java
+|   |   |-- AdminController.java
+|   |   |-- OrganizationController.java
+|   |   |-- ResourceOfferController.java
+|   |   |-- CommunityRequestController.java
+|   |   |-- FieldCoordinatorController.java
+|   |   |-- MainCoordinatorController.java
+|   |   |-- AidNeedController.java
+|   |   |-- AllocationController.java
+|   |   |-- VolunteerController.java
+|   |   |-- DispatchTaskController.java
+|   |   |-- DeliveryAcknowledgementController.java
+|   |
+|   |-- entity/
+|   |-- repository/
+|   |-- service/
+|   |-- service/impl/
+|   |-- dto/
+|   |-- security/
+|   |-- exception/
+|   |-- validation/
+|
+|-- src/main/resources/
+|   |-- application.properties
+|   |-- schema.sql
+|   |-- data.sql
+|
+|-- src/test/java/
+
+Use proper JPA entity relationships and DTOs.
+
+Use:
+- @Entity
+- @Id
+- @GeneratedValue
+- @ManyToOne
+- @OneToMany
+- @OneToOne
+- @JoinColumn
+- @Transactional
+- @RestController
+- @Service
+- @Repository
+
+Avoid circular JSON serialization problems.
+
+Use DTOs for API requests and responses.
+
+Do not put all business logic inside controllers.
+
+Keep the architecture clean and maintainable.
+
+==================================================
+17. FRONTEND PROJECT STRUCTURE – REACT
+==================================================
+
+Generate a separate React project.
+
+relieflink-frontend/
+|
+|-- package.json
+|-- index.html
+|
+|-- src/
+|   |
+|   |-- App.jsx
+|   |-- main.jsx
+|   |
+|   |-- components/
+|   |   |-- Navbar.jsx
+|   |   |-- Sidebar.jsx
+|   |   |-- ProtectedRoute.jsx
+|   |   |-- StatusBadge.jsx
+|   |   |-- DataTable.jsx
+|   |
+|   |-- pages/
+|   |   |-- Login.jsx
+|   |   |-- Register.jsx
+|   |   |-- AdminDashboard.jsx
+|   |   |-- OrganizationDashboard.jsx
+|   |   |-- CommunityDashboard.jsx
+|   |   |-- FieldCoordinatorDashboard.jsx
+|   |   |-- MainCoordinatorDashboard.jsx
+|   |   |-- VolunteerDashboard.jsx
+|   |
+|   |-- services/
+|   |   |-- api.js
+|   |   |-- authService.js
+|   |   |-- organizationService.js
+|   |   |-- resourceService.js
+|   |   |-- requestService.js
+|   |   |-- coordinatorService.js
+|   |   |-- allocationService.js
+|   |   |-- volunteerService.js
+|   |
+|   |-- context/
+|   |   |-- AuthContext.jsx
+|   |
+|   |-- styles/
+|       |-- global.css
+|       |-- dashboard.css
+|       |-- forms.css
+
+Create reusable components and a centralized Axios API configuration.
+
+The frontend must call actual Spring Boot endpoints.
+
+Do not hardcode dashboard data as the final implementation.
+
+==================================================
+18. REST API ENDPOINTS
+==================================================
+
+Create REST APIs for all major modules.
+
+AUTHENTICATION:
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/verify-email
+GET /api/auth/me
+
+ADMIN:
+GET /api/admin/organizations
+PUT /api/admin/organizations/{id}/approve
+PUT /api/admin/organizations/{id}/reject
+GET /api/admin/users
+
+ORGANIZATION:
+GET /api/organizations/profile
+PUT /api/organizations/profile
+
+RESOURCE OFFERS:
+POST /api/resources
+GET /api/resources
+GET /api/resources/available
+GET /api/resources/{id}
+PUT /api/resources/{id}
+DELETE /api/resources/{id}
+
+COMMUNITY REQUESTS:
+POST /api/requests
+GET /api/requests/my-requests
+GET /api/requests/{id}
+GET /api/requests/area
+PUT /api/requests/{id}/verify
+PUT /api/requests/{id}/reject
+
+FIELD COORDINATOR:
+GET /api/field-coordinator/dashboard
+GET /api/field-coordinator/users
+GET /api/field-coordinator/requests
+GET /api/field-coordinator/available-resources
+POST /api/field-coordinator/escalate
+
+MAIN COORDINATOR:
+GET /api/main-coordinator/dashboard
+GET /api/main-coordinator/field-coordinators
+GET /api/main-coordinator/escalated-requests
+GET /api/main-coordinator/aid-needs
+GET /api/main-coordinator/resources
+POST /api/main-coordinator/aid-needs/approve
+
+AID NEED:
+GET /api/aid-needs
+GET /api/aid-needs/{id}
+
+ALLOCATION:
+POST /api/allocations
+GET /api/allocations
+GET /api/allocations/{id}
+
+VOLUNTEER:
+GET /api/volunteer/dashboard
+GET /api/volunteer/tasks
+PUT /api/volunteer/tasks/{id}/accept
+
+DISPATCH:
+POST /api/dispatch-tasks
+GET /api/dispatch-tasks
+PUT /api/dispatch-tasks/{id}/status
+
+DELIVERY ACKNOWLEDGEMENT:
+POST /api/delivery-acknowledgements
+GET /api/delivery-acknowledgements
+
+Implement appropriate validation, error handling and role-based authorization for all APIs.
+
+==================================================
+19. UI/UX DESIGN REQUIREMENTS
+==================================================
+
+Create a professional, modern and responsive emergency management dashboard.
+
+DESIGN THEME:
+
+- Application name: ReliefLink.
+- Primary color: Navy blue.
+- Secondary color: Light blue.
+- Accent color: Green.
+- Background: Light grey or white.
+- Use clean typography.
+- Use professional cards, tables, forms and charts.
+- Use a consistent sidebar and navigation system.
+- Use responsive layouts for desktop, tablet and mobile.
+
+LANDING PAGE:
+
+Include:
+- ReliefLink logo/name.
+- Navigation bar.
+- Home.
+- About.
+- How It Works.
+- Login.
+- Register.
+- Emergency assistance introduction.
+- Organization and volunteer information.
+
+DASHBOARDS:
+
+Each role must have its own sidebar and dashboard.
+
+ADMIN DASHBOARD:
+- Total organizations.
+- Pending verifications.
+- Approved organizations.
+- Rejected organizations.
+- Organization verification table.
+
+ORGANIZATION DASHBOARD:
+- Total resources.
+- Available stock.
+- Allocated resources.
+- Expired resources.
+- Add Resource Offer form.
+- Resource history table.
+
+COMMUNITY USER DASHBOARD:
+- Submit emergency request.
+- My requests.
+- Request status.
+- Rejection reason.
+- Assigned Field Coordinator information.
+
+FIELD COORDINATOR DASHBOARD:
+- Assigned area.
+- Total community users.
+- Pending requests.
+- Verified requests.
+- Rejected requests.
+- Emergency requests.
+- Request review table.
+- Escalate requirements to Main Coordinator.
+- View available resources.
+
+MAIN COORDINATOR DASHBOARD:
+- Total Field Coordinators.
+- Total affected areas.
+- Pending escalations.
+- Critical emergencies.
+- High-priority emergencies.
+- Available resources.
+- Approved Aid Needs.
+- Resource allocation overview.
+- Emergency comparison table across areas.
+- Resource allocation form.
+- Allocation history.
+- Delivery monitoring.
+
+VOLUNTEER DASHBOARD:
+- Assigned tasks.
+- Pending tasks.
+- Accepted tasks.
+- In-transit tasks.
+- Completed deliveries.
+- Task acceptance.
+- Delivery status update.
+- Delivery acknowledgement form.
+
+Use charts and summary cards wherever useful.
+
+==================================================
+20. IMPORTANT FUNCTIONAL REQUIREMENTS
+==================================================
+
+The application must be functional, not just visually attractive.
+
+Implement:
+
+1. Actual registration and login.
+2. Role-based authentication.
+3. Actual MySQL database integration.
+4. CRUD operations.
+5. REST API communication.
+6. Organization verification.
+7. Community request submission.
+8. Field Coordinator verification.
+9. Main Coordinator approval.
+10. Emergency prioritization.
+11. Resource availability monitoring.
+12. Resource allocation.
+13. Duplicate request warnings.
+14. Volunteer task assignment.
+15. Delivery status updates.
+16. Delivery acknowledgements.
+
+Ensure that information entered in a form is actually stored in MySQL and retrieved through APIs.
+
+Do not use localStorage as a substitute for database persistence.
+
+Do not create fake API responses or permanently hardcoded sample data.
+
+If demo data is needed, provide a separate SQL seed script and clearly label demo accounts.
+
+==================================================
+21. CONFIGURATION AND INTEGRATION
+==================================================
+
+Configure the backend application.properties for MySQL.
+
+Use environment-based configuration for:
+- Database URL.
+- Database username.
+- Database password.
+- JWT secret.
+- Email service credentials, if required.
+
+Use a configurable frontend API base URL.
+
+Example:
+http://localhost:8080/api
+
+React development server:
+http://localhost:5173
+
+Spring Boot backend:
+http://localhost:8080
+
+Configure CORS correctly.
+
+Ensure that the backend and frontend can run independently and communicate through REST APIs.
+
+==================================================
+22. FINAL PROJECT DELIVERY REQUIREMENTS
+==================================================
+
+This project will first be generated using Google AI Studio.
+
+After generation, we will download the source code and import the Spring Boot project into Spring Tool Suite (STS).
+
+Therefore:
+
+1. Generate the complete Spring Boot Maven source project.
+2. Generate the complete React source project.
+3. Include pom.xml with all necessary dependencies.
+4. Include package.json with all necessary dependencies.
+5. Include application.properties.
+6. Include MySQL schema.sql.
+7. Include data.sql for optional demo data.
+8. Include all Java entity classes.
+9. Include repositories, services and controllers.
+10. Include frontend pages, components and API services.
+11. Include a README.md.
+12. Include detailed instructions to run the backend in STS.
+13. Include instructions to run the React frontend separately.
+14. Include MySQL database setup instructions.
+15. Include API documentation or an endpoint reference.
+
+The final directory should look like:
+
+ReliefLink/
+|
+|-- relieflink-backend/
+|   |-- pom.xml
+|   |-- src/
+|
+|-- relieflink-frontend/
+|   |-- package.json
+|   |-- src/
+|
+|-- database/
+|   |-- schema.sql
+|   |-- data.sql
+|
+|-- README.md
+
+The Spring Boot project must be a standard Maven project that can be imported into Spring Tool Suite using:
+
+File → Import → Maven → Existing Maven Projects.
+
+The React frontend must be runnable separately using:
+
+npm install
+npm run dev
+
+The backend must be runnable from STS as a Spring Boot application.
+
+==================================================
+23. DEVELOPMENT APPROACH
+==================================================
+
+Develop the application module by module.
+
+First, establish the database schema and backend architecture.
+
+Then implement:
+1. Authentication and authorization.
+2. Organization registration and verification.
+3. Resource Offer management.
+4. Community User registration and requests.
+5. Field Coordinator request verification.
+6. Main Coordinator emergency prioritization.
+7. Aid Need creation and approval.
+8. Resource allocation.
+9. Volunteer management.
+10. Dispatch and delivery acknowledgement.
+
+Then integrate all frontend dashboards with the backend APIs.
+
+After each module, test the REST APIs and database operations.
+
+Do not skip backend implementation just to make the frontend preview work.
+
+If the complete project cannot be generated in one response, generate it in logical stages, preserving the same project structure, database schema, API contracts and naming conventions.
+
+Do not silently omit files or replace real implementations with placeholders.
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Build ReliefLink as a complete, maintainable, working full-stack academic project.
+
+The most important functionality is the two-level emergency coordination system:
+
+Community Users → Field Coordinators → Main Coordinator → Aid Need Approval → Resource Allocation → Volunteers → Delivery Acknowledgement.
+
+Organizations provide resources, Admin verifies organizations, Field Coordinators verify local emergencies, and the Main Coordinator centrally prioritizes requirements and allocates available resources across affected areas.
+
+Follow the finalized ReliefLink ER diagram and workflow strictly.
+
+Generate exportable source code compatible with React.js, Java Spring Boot, MySQL Workbench and Spring Tool Suite.
+
+Do not substitute the specified technology stack or simplify the project into a frontend-only prototype.

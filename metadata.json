@@ -1,0 +1,6 @@
+{
+  "name": "ReliefLink",
+  "description": "Emergency Relief Coordination and Resource Management System connecting communities, field coordinators, central command, partner organizations, and volunteers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

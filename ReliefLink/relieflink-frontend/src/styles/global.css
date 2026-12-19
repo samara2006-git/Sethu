@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --rl-navy: #1B365D;
+  --rl-light-blue: #EFF6FF;
+  --rl-green: #1E7A56;
+  --rl-canvas: #F8FAFC;
+  --rl-border: #E2E8F0;
+}
+
+body {
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--rl-canvas);
+  color: #0F172A;
+  margin: 0;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}

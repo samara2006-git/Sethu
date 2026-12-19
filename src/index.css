@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --rl-navy: #1B365D;
+    --rl-navy-hover: #142847;
+    --rl-light-blue: #EFF6FF;
+    --rl-slate-blue: #3B6998;
+    --rl-green: #1E7A56;
+    --rl-green-soft: #ECFDF5;
+    --rl-canvas: #F8FAFC;
+    --rl-surface: #FFFFFF;
+    --rl-border: #E2E8F0;
+    --rl-ink: #0F172A;
+    --rl-muted: #475569;
+  }
+
+  html {
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--rl-ink);
+    background-color: var(--rl-canvas);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
